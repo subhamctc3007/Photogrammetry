@@ -1,3 +1,4 @@
+#include <Arduino.h>
 #include <AccelStepper.h>
 
 // CNC Shield V3 pin mapping
@@ -11,9 +12,9 @@
 #define Y_ENDSTOP_PIN 10  // limit switch pin
 
 // Step calculation values (your setup)
-const long steps36deg    = 160;           // 36 degrees
-const long steps360deg   = 3200;          // 360 degrees
-const long homeRotations = 7;           // after limit hit
+const long steps36deg    = 80;           // 18 degrees
+const long steps360deg   = 6400;          // 360*4 degrees
+const long homeRotations = 3.5;           // after limit switch is hit
 const long homeSteps     = homeRotations * steps360deg;
 const long homingSearchSteps = steps360deg * 50; // big move towards endstop
 
@@ -123,12 +124,12 @@ void loop() {
   }
 
   // ------ Normal operation ------
-  // Motor X: 10 × 36° moves, each time sending "Click"
-  for (int i = 0; i < 10; i++) {
+  // Motor X: 20 × 18° moves, each time sending "Click"
+  for (int i = 0; i < 20; i++) {
     long targetX = stepperX.currentPosition() + steps36deg;
     stepperX.runToNewPosition(targetX);
     Serial.println("Click");
-    delay(800);
+    delay(1000);
   }
 
   // Motor Y: 360° rotation, but may trigger endstop/homing

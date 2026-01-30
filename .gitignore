@@ -1,0 +1,5 @@
+/Takes/*
+/venv
+/.qodo
+/.vscode
+__pycache__/
